@@ -1,59 +1,206 @@
-# ShophubFrontend
+# 🛒 ShopHub Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+<div align="center">
+  <img src="https://img.shields.io/badge/Angular-19-red?style=for-the-badge&logo=angular" alt="Angular 19">
+  <img src="https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/TailwindCSS-3.4-blue?style=for-the-badge&logo=tailwindcss" alt="TailwindCSS">
+  <img src="https://img.shields.io/badge/NgRx-19-purple?style=for-the-badge&logo=ngrx" alt="NgRx">
+</div>
 
-## Development server
+## 📋 Sobre o Projeto
 
-To start a local development server, run:
+Frontend moderno e responsivo da plataforma de e-commerce **ShopHub**, desenvolvido com Angular 19+ usando as melhores práticas enterprise e arquitetura escalável.
 
+## ✨ Funcionalidades
+
+- 🔐 **Autenticação JWT** com guards e interceptors
+- 🛍️ **Catálogo de produtos** com busca e filtros avançados
+- 🛒 **Carrinho de compras** com persistência
+- 📊 **Dashboard administrativo** completo
+- 👤 **Perfil do usuário** com histórico de pedidos
+- 🌓 **Tema escuro/claro** dinâmico
+- 🌐 **PWA** com funcionalidades offline
+- 📱 **Design responsivo** mobile-first
+
+## 🚀 Stack Tecnológica
+
+### Core
+- **Angular 19** - Framework principal
+- **TypeScript 5.0** - Linguagem
+- **RxJS** - Programação reativa
+
+### UI/UX
+- **Angular Material 19** - Componentes base
+- **TailwindCSS 3.4** - Styling utilitário
+- **PrimeNG 18** - Componentes avançados
+- **Angular Animations** - Animações suaves
+
+### Estado & Data
+- **NgRx 19** - Gerenciamento de estado
+- **Angular HTTP Client** - Comunicação com API
+- **Angular Reactive Forms** - Formulários reativos
+
+### Desenvolvimento
+- **Angular CLI 19** - Tooling
+- **ESLint + Prettier** - Code quality
+- **Jest** - Testes unitários
+- **Cypress** - Testes E2E
+
+## 🛠️ Instalação e Configuração
+
+### Pré-requisitos
+- Node.js 18+
+- npm 9+
+- Angular CLI 19+
+
+### Instalação
 ```bash
+# Clone o repositório
+git clone https://github.com/[seu-usuario]/shophub-frontend.git
+cd shophub-frontend
+
+# Instale as dependências
+npm install
+
+# Execute em modo desenvolvimento
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+A aplicação estará disponível em `http://localhost:4200`
 
-## Code scaffolding
+## 📁 Estrutura do Projeto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/
+├── app/
+│   ├── core/                    # Singleton services, guards
+│   │   ├── guards/
+│   │   ├── interceptors/
+│   │   └── services/
+│   ├── shared/                  # Shared components, pipes, directives
+│   │   ├── components/
+│   │   ├── pipes/
+│   │   ├── directives/
+│   │   ├── models/
+│   │   └── utils/
+│   ├── features/                # Feature modules
+│   │   ├── auth/
+│   │   ├── products/
+│   │   ├── shopping/
+│   │   ├── admin/
+│   │   └── profile/
+│   ├── layout/                  # Layout components
+│   │   ├── header/
+│   │   ├── footer/
+│   │   ├── sidebar/
+│   │   └── navigation/
+│   └── store/                   # NgRx store
+│       ├── auth/
+│       ├── products/
+│       ├── shopping/
+│       └── ui/
+├── assets/                      # Static assets
+├── environments/                # Environment configs
+└── styles/                      # Global styles
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🧪 Testes
 
 ```bash
-ng generate --help
+# Testes unitários
+npm run test
+
+# Testes unitários com coverage
+npm run test:coverage
+
+# Testes E2E
+npm run e2e
+
+# Lint
+npm run lint
 ```
 
-## Building
-
-To build the project run:
+## 🚀 Build e Deploy
 
 ```bash
-ng build
+# Build para produção
+npm run build
+
+# Build com análise de bundle
+npm run build:stats
+
+# Preview do build de produção
+npm run preview
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🔧 Scripts Disponíveis
 
-## Running unit tests
+| Script | Descrição |
+|--------|-----------|
+| `ng serve` | Executa em modo desenvolvimento |
+| `ng build` | Build para produção |
+| `ng test` | Executa testes unitários |
+| `ng e2e` | Executa testes E2E |
+| `ng lint` | Executa linting |
+| `ng generate` | Gera componentes, services, etc. |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 📈 Performance
 
-```bash
-ng test
+- ⚡ **Lazy Loading** de módulos
+- 📦 **Code Splitting** automático
+- 🗂️ **Virtual Scrolling** para listas grandes
+- 💾 **Service Worker** para cache
+- 🔄 **Preloading Strategies** otimizadas
+
+## 🎨 Customização
+
+### Temas
+O projeto suporta temas claro e escuro. Para customizar:
+
+```scss
+// src/styles/themes.scss
+$custom-primary: mat.define-palette(mat.$blue-palette, 600);
 ```
 
-## Running end-to-end tests
+### Tailwind
+Configure cores e tokens em `tailwind.config.js`:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```js
+theme: {
+  extend: {
+    colors: {
+      primary: { /* suas cores */ }
+    }
+  }
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 🤝 Contribuição
 
-## Additional Resources
+1. Fork o projeto
+2. Crie sua feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add: Amazing feature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+## 🔗 Links Relacionados
+
+- [Backend Repository](https://github.com/[seu-usuario]/shophub-backend)
+- [Design System](https://www.figma.com/[link-do-design])
+- [API Documentation](https://api.shophub.com/docs)
+
+## 📞 Contato
+
+- **GitHub**: [@seu-usuario](https://github.com/seu-usuario)
+- **LinkedIn**: [Seu Nome](https://linkedin.com/in/seu-perfil)
+- **Email**: seu.email@example.com
+
+---
+
+<div align="center">
+  Desenvolvido com ❤️ por [Seu Nome]
+</div>
